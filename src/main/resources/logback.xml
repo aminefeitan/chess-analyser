@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- Console appender -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Reduce HikariCP logging to WARN (only show warnings and errors) -->
+    <logger name="com.zaxxer.hikari" level="WARN"/>
+    
+    <!-- Reduce HikariCP configuration details -->
+    <logger name="com.zaxxer.hikari.HikariConfig" level="WARN"/>
+    
+    <!-- Reduce HikariCP pool management logs -->
+    <logger name="com.zaxxer.hikari.pool" level="WARN"/>
+
+    <!-- Your application logging at INFO level -->
+    <logger name="com.chess.analyzer" level="INFO"/>
+
+    <!-- Root logger at INFO level (catches everything else) -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

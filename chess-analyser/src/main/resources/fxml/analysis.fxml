@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.chess.analyzer.controller.AnalysisController"
+            prefWidth="1600" prefHeight="1000" minWidth="1200" minHeight="800">
+
+    <!-- Top: Game Info -->
+    <top>
+        <VBox spacing="10" styleClass="analysis-header">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label fx:id="gameInfoLabel" text="Game Information" styleClass="game-info">
+                <font>
+                    <Font name="System Bold" size="16"/>
+                </font>
+            </Label>
+
+            <HBox spacing="40" alignment="CENTER">
+                <!-- White Player Stats -->
+                <VBox alignment="CENTER" spacing="5" styleClass="player-stats">
+                    <padding>
+                        <Insets top="8" right="15" bottom="8" left="15"/>
+                    </padding>
+                    <Label text="White" styleClass="player-header">
+                        <font>
+                            <Font name="System Bold" size="13"/>
+                        </font>
+                    </Label>
+                    <HBox spacing="8">
+                        <VBox alignment="CENTER" spacing="2">
+                            <Label text="Accuracy">
+                                <font>
+                                    <Font size="10"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="whiteAccuracyLabel" text="0.0%" styleClass="stat-value">
+                                <font>
+                                    <Font name="System Bold" size="18"/>
+                                </font>
+                            </Label>
+                        </VBox>
+                        <Separator orientation="VERTICAL"/>
+                        <VBox alignment="CENTER" spacing="2">
+                            <Label text="Est. Rating">
+                                <font>
+                                    <Font size="10"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="whiteRatingLabel" text="0" styleClass="stat-value">
+                                <font>
+                                    <Font name="System Bold" size="18"/>
+                                </font>
+                            </Label>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Black Player Stats -->
+                <VBox alignment="CENTER" spacing="5" styleClass="player-stats">
+                    <padding>
+                        <Insets top="8" right="15" bottom="8" left="15"/>
+                    </padding>
+                    <Label text="Black" styleClass="player-header">
+                        <font>
+                            <Font name="System Bold" size="13"/>
+                        </font>
+                    </Label>
+                    <HBox spacing="8">
+                        <VBox alignment="CENTER" spacing="2">
+                            <Label text="Accuracy">
+                                <font>
+                                    <Font size="10"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="blackAccuracyLabel" text="0.0%" styleClass="stat-value">
+                                <font>
+                                    <Font name="System Bold" size="18"/>
+                                </font>
+                            </Label>
+                        </VBox>
+                        <Separator orientation="VERTICAL"/>
+                        <VBox alignment="CENTER" spacing="2">
+                            <Label text="Est. Rating">
+                                <font>
+                                    <Font size="10"/>
+                                </font>
+                            </Label>
+                            <Label fx:id="blackRatingLabel" text="0" styleClass="stat-value">
+                                <font>
+                                    <Font name="System Bold" size="18"/>
+                                </font>
+                            </Label>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center: Main Analysis Area -->
+    <center>
+        <VBox spacing="5" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="5" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <!-- Top Section: Moves Table and Chart -->
+            <HBox spacing="10" VBox.vgrow="ALWAYS" prefHeight="350">
+                <!-- Moves Table -->
+                <VBox spacing="5" HBox.hgrow="ALWAYS" prefWidth="600">
+                    <Label text="Move Analysis">
+                        <font>
+                            <Font name="System Bold" size="13"/>
+                        </font>
+                    </Label>
+                    <TableView fx:id="movesTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="moveNumberColumn" text="#" prefWidth="35" minWidth="35" maxWidth="50"/>
+                            <TableColumn fx:id="whiteMoveColumn" text="White" prefWidth="80" minWidth="60"/>
+                            <TableColumn fx:id="whiteMoveClassColumn" text="Class" prefWidth="90" minWidth="80"/>
+                            <TableColumn fx:id="blackMoveColumn" text="Black" prefWidth="80" minWidth="60"/>
+                            <TableColumn fx:id="blackMoveClassColumn" text="Class" prefWidth="90" minWidth="80"/>
+                            <TableColumn fx:id="evaluationColumn" text="Eval" prefWidth="70" minWidth="60"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- Evaluation Chart -->
+                <VBox spacing="5" HBox.hgrow="ALWAYS" prefWidth="600">
+                    <Label text="Position Evaluation">
+                        <font>
+                            <Font name="System Bold" size="13"/>
+                        </font>
+                    </Label>
+                    <LineChart fx:id="evaluationChart" VBox.vgrow="ALWAYS"
+                               legendVisible="false" animated="false">
+                        <xAxis>
+                            <NumberAxis label="Move" side="BOTTOM"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Eval" side="LEFT"/>
+                        </yAxis>
+                    </LineChart>
+                </VBox>
+            </HBox>
+
+            <!-- Bottom Section: Board and Details -->
+            <HBox spacing="15" VBox.vgrow="ALWAYS" prefHeight="450">
+                <!-- Chess Board -->
+                <VBox spacing="8" alignment="TOP_CENTER" prefWidth="500">
+                    <Label text="Board Position">
+                        <font>
+                            <Font name="System Bold" size="13"/>
+                        </font>
+                    </Label>
+                    <GridPane fx:id="chessBoard" styleClass="chess-board"
+                              hgap="0" vgap="0" alignment="CENTER"/>
+
+                    <!-- Move Navigation -->
+                    <HBox spacing="8" alignment="CENTER">
+                        <Button fx:id="firstMoveButton" text="⏮"
+                                onAction="#handleFirstMove" prefWidth="55" prefHeight="32">
+                            <font>
+                                <Font size="14"/>
+                            </font>
+                        </Button>
+                        <Button fx:id="previousMoveButton" text="◀"
+                                onAction="#handlePreviousMove" prefWidth="55" prefHeight="32">
+                            <font>
+                                <Font size="14"/>
+                            </font>
+                        </Button>
+                        <Button fx:id="nextMoveButton" text="▶"
+                                onAction="#handleNextMove" prefWidth="55" prefHeight="32">
+                            <font>
+                                <Font size="14"/>
+                            </font>
+                        </Button>
+                        <Button fx:id="lastMoveButton" text="⏭"
+                                onAction="#handleLastMove" prefWidth="55" prefHeight="32">
+                            <font>
+                                <Font size="14"/>
+                            </font>
+                        </Button>
+                    </HBox>
+                </VBox>
+
+                <!-- Move Details -->
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="Move Details">
+                        <font>
+                            <Font name="System Bold" size="13"/>
+                        </font>
+                    </Label>
+                    <TextArea fx:id="moveDetailsArea" editable="false"
+                              wrapText="true" VBox.vgrow="ALWAYS"
+                              prefHeight="400">
+                        <font>
+                            <Font name="Courier New" size="11"/>
+                        </font>
+                    </TextArea>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.chess.analyzer.controller.HistoryController">
+
+    <!-- Top: Search Bar -->
+    <top>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="Game History" styleClass="title">
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Label>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Search:">
+                    <font>
+                        <Font size="13"/>
+                    </font>
+                </Label>
+                <TextField fx:id="searchField" promptText="Player name..."
+                           prefWidth="300" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="searchButton" text="Search"
+                        onAction="#handleSearch" prefWidth="80"/>
+                <Button fx:id="refreshButton" text="Refresh All"
+                        onAction="#handleRefresh" prefWidth="100"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center: Games Table -->
+    <center>
+        <TableView fx:id="historyTable">
+            <padding>
+                <Insets top="0" right="15" bottom="0" left="15"/>
+            </padding>
+            <columns>
+                <TableColumn fx:id="gameIdColumn" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="whitePlayerColumn" text="White" prefWidth="150"/>
+                <TableColumn fx:id="blackPlayerColumn" text="Black" prefWidth="150"/>
+                <TableColumn fx:id="resultColumn" text="Result" prefWidth="70"/>
+                <TableColumn fx:id="dateColumn" text="Date" prefWidth="100"/>
+                <TableColumn fx:id="whiteAccuracyColumn" text="White Acc." prefWidth="90"/>
+                <TableColumn fx:id="blackAccuracyColumn" text="Black Acc." prefWidth="90"/>
+                <TableColumn fx:id="whiteRatingColumn" text="White Rating" prefWidth="100"/>
+                <TableColumn fx:id="blackRatingColumn" text="Black Rating" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- Bottom: Action Buttons -->
+    <bottom>
+        <HBox spacing="15" alignment="CENTER">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Button fx:id="viewButton" text="View Analysis"
+                    onAction="#handleView" prefWidth="130" prefHeight="35"
+                    styleClass="primary-button">
+                <font>
+                    <Font name="System Bold" size="13"/>
+                </font>
+            </Button>
+            <Button fx:id="deleteButton" text="Delete"
+                    onAction="#handleDelete" prefWidth="100" prefHeight="35"
+                    styleClass="danger-button">
+                <font>
+                    <Font size="13"/>
+                </font>
+            </Button>
+        </HBox>
+    </bottom>
+</BorderPane>

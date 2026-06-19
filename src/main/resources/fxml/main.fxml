@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="mainPane" xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.chess.analyzer.controller.MainController"
+            style="-fx-background-color: #f5f7fa;"
+            prefWidth="1200" prefHeight="800">
+
+    <!-- Menu Bar -->
+    <top>
+        <MenuBar>
+            <Menu text="File">
+                <MenuItem text="Load History" onAction="#handleLoadHistory"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Exit" onAction="#handleExit"/>
+            </Menu>
+            <Menu text="Help">
+                <MenuItem text="About"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <VBox spacing="20" styleClass="main-container" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="40" right="50" bottom="40" left="50"/>
+            </padding>
+
+            <!-- Title -->
+            <VBox alignment="CENTER" spacing="10" VBox.vgrow="NEVER">
+                <Label text="Chess Game Analyzer" styleClass="title">
+                    <font>
+                        <Font name="System Bold" size="36"/>
+                    </font>
+                </Label>
+                <Label text="Analyze your chess games with engine evaluation" styleClass="subtitle">
+                    <font>
+                        <Font size="16"/>
+                    </font>
+                </Label>
+            </VBox>
+
+            <!-- Player Info -->
+            <HBox spacing="30" alignment="CENTER" VBox.vgrow="NEVER">
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="White Player" styleClass="player-label">
+                        <font>
+                            <Font size="14"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="whitePlayerLabel" text="[White]" styleClass="player-name">
+                        <font>
+                            <Font name="System Bold" size="18"/>
+                        </font>
+                    </Label>
+                </VBox>
+
+                <Label text="vs" styleClass="vs-label">
+                    <font>
+                        <Font name="System Bold" size="20"/>
+                    </font>
+                </Label>
+
+                <VBox alignment="CENTER" spacing="5">
+                    <Label text="Black Player" styleClass="player-label">
+                        <font>
+                            <Font size="14"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="blackPlayerLabel" text="[Black]" styleClass="player-name">
+                        <font>
+                            <Font name="System Bold" size="18"/>
+                        </font>
+                    </Label>
+                </VBox>
+            </HBox>
+
+            <!-- PGN Input -->
+            <VBox spacing="15" VBox.vgrow="ALWAYS">
+                <Label text="Paste PGN:" styleClass="section-header">
+                    <font>
+                        <Font name="System Bold" size="16"/>
+                    </font>
+                </Label>
+                <TextArea fx:id="pgnTextArea" wrapText="true" VBox.vgrow="ALWAYS"
+                          styleClass="pgn-textarea">
+                    <font>
+                        <Font name="Courier New" size="13"/>
+                    </font>
+                </TextArea>
+            </VBox>
+
+            <!-- Buttons -->
+            <HBox spacing="20" alignment="CENTER" VBox.vgrow="NEVER">
+                <Button fx:id="analyzeButton" text="Analyze Game"
+                        onAction="#handleAnalyze" styleClass="primary-button"
+                        prefWidth="160" prefHeight="45">
+                    <font>
+                        <Font name="System Bold" size="14"/>
+                    </font>
+                </Button>
+                <Button text="Clear" onAction="#handleClear"
+                        styleClass="secondary-button"
+                        prefWidth="120" prefHeight="45">
+                    <font>
+                        <Font size="13"/>
+                    </font>
+                </Button>
+                <Button fx:id="loadHistoryButton" text="View History"
+                        onAction="#handleLoadHistory" styleClass="secondary-button"
+                        prefWidth="140" prefHeight="45">
+                    <font>
+                        <Font size="13"/>
+                    </font>
+                </Button>
+            </HBox>
+
+            <!-- Progress and Status -->
+            <VBox spacing="15" alignment="CENTER" VBox.vgrow="NEVER">
+                <ProgressBar fx:id="analysisProgress"
+                             prefHeight="30" styleClass="progress-bar"
+                             maxWidth="Infinity"/>
+                <Label fx:id="statusLabel" text="Ready" styleClass="status-label">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </Label>
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- Footer -->
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer">
+            <padding>
+                <Insets top="15" bottom="15"/>
+            </padding>
+            <Label text="Chess Analyzer v1.0 - Powered by Stockfish">
+                <font>
+                    <Font size="12"/>
+                </font>
+            </Label>
+        </HBox>
+    </bottom>
+</BorderPane>

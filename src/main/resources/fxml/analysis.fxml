@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.chess.analyzer.controller.AnalysisController"
+            style="-fx-background-color: #f8f9fa;">
+
+    <!-- Top: Dashboard Header with Player Stats -->
+    <top>
+        <VBox spacing="0" style="-fx-background-color: #ffffff;
+                                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 8, 0, 0, 2);">
+            <padding>
+                <Insets top="20" right="25" bottom="20" left="25"/>
+            </padding>
+
+            <!-- Dashboard Title -->
+            <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-padding: 0 0 20 0;">
+                <Label text="📊" style="-fx-font-size: 24px;"/>
+                <Label fx:id="gameInfoLabel" text="Game Analysis Dashboard"
+                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;">
+                </Label>
+            </HBox>
+
+            <!-- Player Stats Dashboard Cards -->
+            <HBox spacing="20" alignment="CENTER">
+                <!-- White Player Dashboard Card -->
+                <VBox alignment="CENTER" spacing="12" prefWidth="300" minWidth="280"
+                      style="-fx-background-color: linear-gradient(to bottom, #ffffff 0%, #f8f9ff 100%);
+                             -fx-border-color: #4a90e2;
+                             -fx-border-width: 2px;
+                             -fx-border-radius: 12px;
+                             -fx-background-radius: 12px;
+                             -fx-effect: dropshadow(gaussian, rgba(74, 144, 226, 0.2), 12, 0, 0, 4);">
+                    <padding>
+                        <Insets top="20" right="25" bottom="20" left="25"/>
+                    </padding>
+                    <HBox alignment="CENTER" spacing="8">
+                        <Label text="⚪" style="-fx-font-size: 20px;"/>
+                        <Label text="WHITE"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #4a90e2; -fx-letter-spacing: 1.5px;">
+                        </Label>
+                    </HBox>
+                    <Separator style="-fx-background-color: #e3f2fd; -fx-pref-width: 100%;"/>
+                    <GridPane hgap="25" vgap="15" alignment="CENTER">
+                        <VBox alignment="CENTER" spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Accuracy"
+                                   style="-fx-text-fill: #6c757d; -fx-font-size: 11px; -fx-font-weight: normal;">
+                            </Label>
+                            <Label fx:id="whiteAccuracyLabel" text="0.0%"
+                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #4a90e2;">
+                            </Label>
+                        </VBox>
+                        <Separator orientation="VERTICAL" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                   style="-fx-background-color: #e3f2fd;"/>
+                        <VBox alignment="CENTER" spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Label text="Est. Rating"
+                                   style="-fx-text-fill: #6c757d; -fx-font-size: 11px; -fx-font-weight: normal;">
+                            </Label>
+                            <Label fx:id="whiteRatingLabel" text="0"
+                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #28a745;">
+                            </Label>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <!-- VS Divider -->
+                <VBox alignment="CENTER">
+                    <Label text="VS"
+                           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #adb5bd; -fx-padding: 10;">
+                    </Label>
+                </VBox>
+
+                <!-- Black Player Dashboard Card -->
+                <VBox alignment="CENTER" spacing="12" prefWidth="300" minWidth="280"
+                      style="-fx-background-color: linear-gradient(to bottom, #ffffff 0%, #f8f8f8 100%);
+                             -fx-border-color: #2c3e50;
+                             -fx-border-width: 2px;
+                             -fx-border-radius: 12px;
+                             -fx-background-radius: 12px;
+                             -fx-effect: dropshadow(gaussian, rgba(44, 62, 80, 0.2), 12, 0, 0, 4);">
+                    <padding>
+                        <Insets top="20" right="25" bottom="20" left="25"/>
+                    </padding>
+                    <HBox alignment="CENTER" spacing="8">
+                        <Label text="⚫" style="-fx-font-size: 20px;"/>
+                        <Label text="BLACK"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-letter-spacing: 1.5px;">
+                        </Label>
+                    </HBox>
+                    <Separator style="-fx-background-color: #ecf0f1; -fx-pref-width: 100%;"/>
+                    <GridPane hgap="25" vgap="15" alignment="CENTER">
+                        <VBox alignment="CENTER" spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Accuracy"
+                                   style="-fx-text-fill: #6c757d; -fx-font-size: 11px; -fx-font-weight: normal;">
+                            </Label>
+                            <Label fx:id="blackAccuracyLabel" text="0.0%"
+                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #4a90e2;">
+                            </Label>
+                        </VBox>
+                        <Separator orientation="VERTICAL" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                   style="-fx-background-color: #ecf0f1;"/>
+                        <VBox alignment="CENTER" spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Label text="Est. Rating"
+                                   style="-fx-text-fill: #6c757d; -fx-font-size: 11px; -fx-font-weight: normal;">
+                            </Label>
+                            <Label fx:id="blackRatingLabel" text="0"
+                                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #28a745;">
+                            </Label>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center: Dashboard Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background-color: #f8f9fa; -fx-background: #f8f9fa;
+                          -fx-border-color: transparent;">
+            <VBox spacing="20" style="-fx-padding: 20;">
+                <!-- Row 1: Moves Table and Evaluation Chart -->
+                <HBox spacing="20" alignment="TOP_CENTER">
+                    <!-- Moves Table Dashboard Card -->
+                    <VBox spacing="0" prefWidth="600" minWidth="550" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: #ffffff;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 3);
+                                 -fx-background-radius: 12px;
+                                 -fx-border-radius: 12px;">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 15 0;">
+                            <Label text="📋" style="-fx-font-size: 20px;"/>
+                            <Label text="Move Analysis"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;">
+                            </Label>
+                        </HBox>
+                        <Separator style="-fx-background-color: #e9ecef; -fx-pref-width: 100%; -fx-padding: 0 0 15 0;"/>
+                        <TableView fx:id="movesTable" VBox.vgrow="ALWAYS"
+                                   prefHeight="400" minHeight="350"
+                                   style="-fx-background-color: transparent;
+                                          -fx-border-color: transparent;
+                                          -fx-table-cell-border-color: #f1f3f5;">
+                            <columns>
+                                <TableColumn fx:id="moveNumberColumn" text="#"
+                                             prefWidth="50" minWidth="45" maxWidth="55"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="whiteMoveColumn" text="White"
+                                             prefWidth="100" minWidth="80"/>
+                                <TableColumn fx:id="whiteMoveClassColumn" text="Class"
+                                             prefWidth="110" minWidth="90"/>
+                                <TableColumn fx:id="blackMoveColumn" text="Black"
+                                             prefWidth="100" minWidth="80"/>
+                                <TableColumn fx:id="blackMoveClassColumn" text="Class"
+                                             prefWidth="110" minWidth="90"/>
+                                <TableColumn fx:id="evaluationColumn" text="Eval"
+                                             prefWidth="80" minWidth="70"
+                                             style="-fx-alignment: CENTER;"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Evaluation Chart Dashboard Card -->
+                    <VBox spacing="0" prefWidth="600" minWidth="550" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: #ffffff;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 3);
+                                 -fx-background-radius: 12px;
+                                 -fx-border-radius: 12px;">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 15 0;">
+                            <Label text="📈" style="-fx-font-size: 20px;"/>
+                            <Label text="Position Evaluation"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;">
+                            </Label>
+                        </HBox>
+                        <Separator style="-fx-background-color: #e9ecef; -fx-pref-width: 100%; -fx-padding: 0 0 15 0;"/>
+                        <LineChart fx:id="evaluationChart" VBox.vgrow="ALWAYS"
+                                   prefHeight="400" minHeight="350"
+                                   legendVisible="false" animated="true"
+                                   createSymbols="true"
+                                   style="-fx-background-color: transparent;">
+                            <xAxis>
+                                <NumberAxis label="Move Number" side="BOTTOM" autoRanging="true"
+                                            style="-fx-tick-label-fill: #6c757d; -fx-font-size: 11px;"/>
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis label="Evaluation (Pawns)" side="LEFT" autoRanging="true"
+                                            style="-fx-tick-label-fill: #6c757d; -fx-font-size: 11px;"/>
+                            </yAxis>
+                        </LineChart>
+                    </VBox>
+                </HBox>
+
+                <!-- Row 2: Board and Move Details -->
+                <HBox spacing="20" alignment="TOP_CENTER">
+                    <!-- Chess Board Dashboard Card -->
+                    <VBox spacing="15" alignment="TOP_CENTER" prefWidth="550" minWidth="520"
+                          style="-fx-background-color: #ffffff;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 3);
+                                 -fx-background-radius: 12px;
+                                 -fx-border-radius: 12px;">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 12 0;">
+                            <Label text="♟" style="-fx-font-size: 20px;"/>
+                            <Label text="Board Position"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;">
+                            </Label>
+                        </HBox>
+                        <Separator style="-fx-background-color: #e9ecef; -fx-pref-width: 100%; -fx-padding: 0 0 15 0;"/>
+
+                        <!-- Board Container -->
+                        <StackPane style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 12, 0, 0, 3);
+                                          -fx-padding: 8;">
+                            <GridPane fx:id="chessBoard"
+                                      hgap="0" vgap="0" alignment="CENTER"
+                                      style="-fx-border-color: #2c3e50;
+                                             -fx-border-width: 3px;
+                                             -fx-background-color: #ffffff;"/>
+                        </StackPane>
+
+                        <!-- Move Navigation -->
+                        <HBox spacing="10" alignment="CENTER" style="-fx-padding: 15 0 0 0;">
+                            <Button fx:id="firstMoveButton" text="⏮"
+                                    onAction="#handleFirstMove"
+                                    prefWidth="55" prefHeight="40"
+                                    style="-fx-font-size: 16px;
+                                           -fx-background-color: linear-gradient(to bottom, #6c757d 0%, #5a6268 100%);
+                                           -fx-text-fill: white;
+                                           -fx-background-radius: 8px;
+                                           -fx-cursor: hand;
+                                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 2);"/>
+                            <Button fx:id="previousMoveButton" text="◀"
+                                    onAction="#handlePreviousMove"
+                                    prefWidth="55" prefHeight="40"
+                                    style="-fx-font-size: 16px;
+                                           -fx-background-color: linear-gradient(to bottom, #4a90e2 0%, #357abd 100%);
+                                           -fx-text-fill: white;
+                                           -fx-background-radius: 8px;
+                                           -fx-cursor: hand;
+                                           -fx-effect: dropshadow(gaussian, rgba(74, 144, 226, 0.3), 4, 0, 0, 2);"/>
+                            <VBox alignment="CENTER" spacing="2" style="-fx-padding: 0 15;">
+                                <Label fx:id="currentMoveLabel" text="Move: 0/0"
+                                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                            </VBox>
+                            <Button fx:id="nextMoveButton" text="▶"
+                                    onAction="#handleNextMove"
+                                    prefWidth="55" prefHeight="40"
+                                    style="-fx-font-size: 16px;
+                                           -fx-background-color: linear-gradient(to bottom, #4a90e2 0%, #357abd 100%);
+                                           -fx-text-fill: white;
+                                           -fx-background-radius: 8px;
+                                           -fx-cursor: hand;
+                                           -fx-effect: dropshadow(gaussian, rgba(74, 144, 226, 0.3), 4, 0, 0, 2);"/>
+                            <Button fx:id="lastMoveButton" text="⏭"
+                                    onAction="#handleLastMove"
+                                    prefWidth="55" prefHeight="40"
+                                    style="-fx-font-size: 16px;
+                                           -fx-background-color: linear-gradient(to bottom, #6c757d 0%, #5a6268 100%);
+                                           -fx-text-fill: white;
+                                           -fx-background-radius: 8px;
+                                           -fx-cursor: hand;
+                                           -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 2);"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Move Details Dashboard Card -->
+                    <VBox spacing="15" HBox.hgrow="ALWAYS" minWidth="500"
+                          style="-fx-background-color: #ffffff;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 3);
+                                 -fx-background-radius: 12px;
+                                 -fx-border-radius: 12px;">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+                        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 12 0;">
+                            <Label text="📝" style="-fx-font-size: 20px;"/>
+                            <Label text="Move Details"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;">
+                            </Label>
+                        </HBox>
+                        <Separator style="-fx-background-color: #e9ecef; -fx-pref-width: 100%; -fx-padding: 0 0 15 0;"/>
+
+                        <!-- Move Details TextArea -->
+                        <TextArea fx:id="moveDetailsArea" editable="false"
+                                  wrapText="true"
+                                  prefHeight="280" minHeight="250"
+                                  style="-fx-font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                                         -fx-font-size: 12.5px;
+                                         -fx-text-fill: #2c3e50;
+                                         -fx-control-inner-background: #f8f9fa;
+                                         -fx-background-color: #f8f9fa;
+                                         -fx-border-color: #dee2e6;
+                                         -fx-border-width: 1px;
+                                         -fx-border-radius: 8px;
+                                         -fx-background-radius: 8px;
+                                         -fx-padding: 15;">
+                        </TextArea>
+
+                        <!-- Statistics Dashboard Panel -->
+                        <VBox spacing="12"
+                              style="-fx-background-color: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+                                     -fx-padding: 18;
+                                     -fx-border-color: #dee2e6;
+                                     -fx-border-width: 1px;
+                                     -fx-border-radius: 10px;
+                                     -fx-background-radius: 10px;">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="📊" style="-fx-font-size: 16px;"/>
+                                <Label text="Game Statistics"
+                                       style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1a1a1a;"/>
+                            </HBox>
+                            <Separator style="-fx-background-color: #ced4da; -fx-pref-width: 100%;"/>
+                            <GridPane hgap="20" vgap="10">
+                                <Label text="Total Moves:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                                       style="-fx-font-size: 12px; -fx-text-fill: #495057; -fx-font-weight: normal;"/>
+                                <Label fx:id="totalMovesLabel" text="0" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                                       style="-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #1a1a1a;"/>
+
+                                <Label text="Avg Loss (White):" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                                       style="-fx-font-size: 12px; -fx-text-fill: #495057; -fx-font-weight: normal;"/>
+                                <Label fx:id="avgLossWhiteLabel" text="0 cp" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                                       style="-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #1a1a1a;"/>
+
+                                <Label text="Avg Loss (Black):" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                                       style="-fx-font-size: 12px; -fx-text-fill: #495057; -fx-font-weight: normal;"/>
+                                <Label fx:id="avgLossBlackLabel" text="0 cp" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                                       style="-fx-font-weight: bold; -fx-font-size: 12px; -fx-text-fill: #1a1a1a;"/>
+                            </GridPane>
+                        </VBox>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

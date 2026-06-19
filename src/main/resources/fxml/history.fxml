@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.chess.analyzer.controller.HistoryController"
+            style="-fx-background-color: #f5f5f5;">
+
+    <!-- Top: Header and Search Bar -->
+    <top>
+        <VBox spacing="15" style="-fx-background-color: white; -fx-border-color: #e0e0e0; -fx-border-width: 0 0 2 0;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- Title -->
+            <Label text="Game History" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+            </Label>
+
+            <!-- Search Bar -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Search:" style="-fx-font-size: 13px; -fx-text-fill: #34495e;">
+                </Label>
+                <TextField fx:id="searchField" promptText="Search by player name..."
+                           prefWidth="300" HBox.hgrow="ALWAYS"
+                           style="-fx-font-size: 13px; -fx-padding: 8; -fx-border-color: #bdc3c7; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+                <Button fx:id="searchButton" text="🔍 Search"
+                        onAction="#handleSearch" prefWidth="100" prefHeight="35"
+                        style="-fx-font-size: 13px; -fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;"/>
+                <Button fx:id="refreshButton" text="🔄 Refresh"
+                        onAction="#handleRefresh" prefWidth="100" prefHeight="35"
+                        style="-fx-font-size: 13px; -fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;"/>
+            </HBox>
+
+            <!-- Info Label -->
+            <Label fx:id="infoLabel" text="Double-click a game to view analysis"
+                   style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d; -fx-font-style: italic;"/>
+        </VBox>
+    </top>
+
+    <!-- Center: Games Table -->
+    <center>
+        <VBox VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <TableView fx:id="historyTable" VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: white; -fx-border-color: #e0e0e0; -fx-border-width: 1; -fx-border-radius: 5; -fx-background-radius: 5;">
+                <columns>
+                    <TableColumn fx:id="gameIdColumn" text="ID"
+                                 prefWidth="50" minWidth="50" maxWidth="80"
+                                 style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="whitePlayerColumn" text="White Player"
+                                 prefWidth="150" minWidth="100"/>
+                    <TableColumn fx:id="blackPlayerColumn" text="Black Player"
+                                 prefWidth="150" minWidth="100"/>
+                    <TableColumn fx:id="resultColumn" text="Result"
+                                 prefWidth="80" minWidth="60"
+                                 style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="dateColumn" text="Date"
+                                 prefWidth="110" minWidth="90"
+                                 style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="whiteAccuracyColumn" text="White Acc."
+                                 prefWidth="90" minWidth="80"
+                                 style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="blackAccuracyColumn" text="Black Acc."
+                                 prefWidth="90" minWidth="80"
+                                 style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="whiteRatingColumn" text="White Rating"
+                                 prefWidth="100" minWidth="90"
+                                 style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="blackRatingColumn" text="Black Rating"
+                                 prefWidth="100" minWidth="90"
+                                 style="-fx-alignment: CENTER;"/>
+                </columns>
+                <placeholder>
+                    <VBox alignment="CENTER" spacing="10">
+                        <Label text="📋 No Games Found"
+                               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #95a5a6;"/>
+                        <Label text="Analyze a chess game to see it here"
+                               style="-fx-font-size: 13px; -fx-text-fill: #bdc3c7;"/>
+                    </VBox>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- Bottom: Action Buttons -->
+    <bottom>
+        <HBox spacing="15" alignment="CENTER"
+              style="-fx-background-color: white; -fx-border-color: #e0e0e0; -fx-border-width: 2 0 0 0;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Button fx:id="viewButton" text="📊 View Analysis"
+                    onAction="#handleView"
+                    prefWidth="150" prefHeight="40"
+                    style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);">
+            </Button>
+
+            <Button fx:id="deleteButton" text="🗑️ Delete Game"
+                    onAction="#handleDelete"
+                    prefWidth="130" prefHeight="40"
+                    style="-fx-font-size: 14px; -fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);">
+            </Button>
+
+            <!-- Spacer -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Stats Label -->
+            <Label fx:id="statsLabel" text="Total Games: 0"
+                   style="-fx-font-size: 13px; -fx-text-fill: #7f8c8d; -fx-font-weight: bold;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

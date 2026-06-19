@@ -1,0 +1,118 @@
+
+
+/* Root container for responsive design */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #ffffff;
+    -fx-background: #f5f7fa;
+}
+
+/* Main container */
+.main-container {
+    -fx-background-color: transparent;
+}
+
+/* Responsive text areas and text fields */
+.text-area, .text-field {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 8;
+    -fx-font-size: 13px;
+}
+
+.text-area {
+    -fx-font-family: "Consolas", "Monaco", "Courier New", monospace;
+}
+
+/* Make text areas expand properly */
+.text-area .content {
+    -fx-background-color: #f8f9fa;
+}
+
+/* Responsive buttons */
+.button {
+    -fx-background-color: linear-gradient(to bottom, #3498db 0%, #2980b9 100%);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 2);
+    -fx-min-width: 80px;
+    -fx-min-height: 35px;
+}
+
+/* Responsive labels */
+.label {
+    -fx-text-fill: #2c3e50;
+}
+
+.title {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a252f;
+}
+
+.subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #34495e;
+}
+
+.player-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7f8c8d;
+}
+
+.player-name {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.vs-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3498db;
+}
+
+.section-header {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.status-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7f8c8d;
+}
+
+/* Progress bar */
+.progress-bar {
+    -fx-background-color: #ecf0f1;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-pref-height: 30px;
+}
+
+.progress-bar > .track {
+    -fx-background-color: #ecf0f1;
+    -fx-background-radius: 4px;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: linear-gradient(to right, #3498db 0%, #2ecc71 100%);
+    -fx-background-radius: 4px;
+    -fx-padding: 4px;
+}
+
+/* Footer */
+.footer {
+    -fx-background-color: #ecf0f1;
+    -fx-border-color: #bdc3c7;
+    -fx-border-width: 1px 0 0 0;
+}
